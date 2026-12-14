@@ -1,4 +1,4 @@
-require_relative "exceptions"
+require_relative "Exceptions"
 
 class Enterprise
   def initialize(drivers, vehicles)

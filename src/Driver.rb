@@ -1,5 +1,5 @@
-require_relative "person"
-require_relative "exceptions"
+require_relative "Person"
+require_relative "Exceptions"
 
 class Driver < Person
   def initialize(email_address)
