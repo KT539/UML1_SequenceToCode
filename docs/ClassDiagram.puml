@@ -1,0 +1,63 @@
+@startuml ClassDiagram
+
+' --- settings
+skinparam classAttributeIconSize 0
+hide empty members
+
+title Carfleet - ClassDiagram
+
+' --- classes
+
+class Main {
+}
+
+class Enterprise {
+  + assignVehicleToDriver(chassisnumber : string, driverEmailaddress : string) : void
+  - driverByEmailaddress(driverEmailaddress : string) : Driver
+  - vehicleByChassisNumber(chassisnumber : string) : Vehicle
+}
+
+class Person {
+  - emailaddress : string
+  + getEmailAddress() : string
+}
+
+class Driver {
+  + takeVehicle(vehicle : Vehicle) : void
+}
+
+class Vehicle {
+  - chassisnumber : string
+  + getChassisNumber() : string
+  + isAvailable() : bool
+  + setDriver(driver : Driver) : void
+}
+
+
+class Exception {
+}
+class DriverNotFoundException {
+}
+class VehicleNotFoundException {
+}
+class VehicleAlreadyAssignedException {
+}
+
+' --- relations
+
+Person <|-- Driver
+Exception <|-- DriverNotFoundException
+Exception <|-- VehicleNotFoundException
+Exception <|-- VehicleAlreadyAssignedException
+
+Enterprise "1" --> "0..*" Driver : drivers
+Enterprise "1" --> "0..*" Vehicle : vehicles
+
+Driver "driver 0..1" -- "vehicle 0..1" Vehicle
+
+Main ..> Enterprise : <<use>>
+Enterprise ..> DriverNotFoundException : <<throw>>
+Enterprise ..> VehicleNotFoundException : <<throw>>
+Driver ..> VehicleAlreadyAssignedException : <<throw>>
+
+@enduml
