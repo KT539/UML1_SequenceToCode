@@ -8,7 +8,8 @@ title Carfleet - ClassDiagram
 
 ' --- classes
 
-class Main
+class Main {
+}
 
 class Enterprise {
   + assignVehicleToDriver(chassisnumber : string, driverEmailaddress : string) : void
@@ -33,10 +34,14 @@ class Vehicle {
 }
 
 
-class Exception
-class DriverNotFoundException
-class VehicleNotFoundException
-class VehicleAlreadyAssignedException
+class Exception {
+}
+class DriverNotFoundException {
+}
+class VehicleNotFoundException {
+}
+class VehicleAlreadyAssignedException {
+}
 
 ' --- relations
 
